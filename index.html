@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сноска: договор без мелкого шрифта</title>
+<meta name="description" content="Сноска проверяет договор до подписи, собирает новый по описанию и напоминает о сроках.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <button class="brand" data-go="home" aria-label="Сноска, на главную">Сноска<span class="star" aria-hidden="true">*</span></button>
+  <button class="btn alt sm" id="menuBtn" aria-expanded="false" aria-controls="nav">Меню</button>
+  <nav id="nav">
+    <button data-go="review">Проверить договор</button>
+    <button data-go="create">Создать договор</button>
+    <button data-go="cabinet">Кабинет</button>
+    <button data-go="price">Тарифы</button>
+    <button data-go="about">О проекте</button>
+  </nav>
+</div></header>
+<main>
+
+<section id="home" class="on"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Мелкий шрифт любит спешку<span class="star">*</span></h1>
+      <p class="lede">Сноска читает договор вместе с вами. Она отмечает опасные места, объясняет их обычными словами и предлагает, чем заменить.</p>
+      <div class="row"><button class="btn" data-go="review">Проверить договор</button><button class="btn alt" data-go="create">Создать договор</button></div>
+    </div>
+    <div class="demo" id="heroDemo">
+      <p>2.1. Арендная плата составляет 90 000 рублей. <mark class="danger" tabindex="0" role="button" data-d="0">Арендодатель вправе изменить ее в одностороннем порядке<sup>1</sup></mark>.</p>
+      <p>2.4. <mark class="danger" tabindex="0" role="button" data-d="1">Обеспечительный платеж не возвращается<sup>2</sup></mark>.</p>
+      <p>5.2. <mark class="warning" tabindex="0" role="button" data-d="2">Договор автоматически продлевается<sup>3</sup></mark> на 11 месяцев.</p>
+      <div class="foot" id="heroFoot" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="steps">
+    <div><h3>До подписи</h3><p>Вставьте текст договора. Опасные места появятся прямо в нем, с номерами и пояснениями.</p></div>
+    <div><h3>Если договора нет</h3><p>Опишите сделку как есть. Сноска подберет документ и спросит только нужное.</p></div>
+    <div><h3>После подписи</h3><p>Срок договора попадет в кабинет. Напоминание можно добавить в календарь телефона.</p></div>
+  </div>
+</div></section>
+
+<section id="review"><div class="wrap">
+  <h2>Проверить договор</h2>
+  <p class="lede">Текст остается в вашем браузере и никуда не отправляется. Подойдут файлы .docx и .txt или вставленный текст.</p>
+  <div class="sheet noprint" id="reviewForm">
+    <div class="field"><label for="reviewText">Текст договора</label><textarea id="reviewText" rows="9" placeholder="Вставьте договор целиком"></textarea></div>
+    <div class="row">
+      <button class="btn" id="reviewGo">Найти сноски</button>
+      <button class="btn alt" id="reviewSample">Показать на примере</button>
+      <label class="btn alt" style="margin:0" tabindex="0" id="fileLabel">Открыть файл<input type="file" id="reviewFile" accept=".txt,.docx" hidden></label>
+    </div>
+    <p class="err" id="reviewErr" role="alert" hidden></p>
+  </div>
+  <div id="reviewOut" aria-live="polite"></div>
+</div></section>
+
+<section id="create"><div class="wrap">
+  <div id="stepPick">
+    <h2>Создать договор</h2>
+    <p class="lede">Расскажите, о чем договорились. Название документа знать не нужно.</p>
+    <div class="sheet">
+      <div class="field"><label for="deal">Что за сделка</label><textarea id="deal" rows="3" placeholder="Например: дизайнер сделает сайт за 60 000 руб. на 2 месяца, важно, чтобы идею не слили"></textarea></div>
+      <button class="btn" id="dealGo">Подобрать документ</button>
+      <div id="dealOut" aria-live="polite"></div>
+    </div>
+    <h3 style="margin:34px 0 14px">Или выберите сами</h3>
+    <div class="cards" id="catalog"></div>
+  </div>
+  <div id="stepFill" hidden>
+    <button class="link" id="backPick">Назад к выбору</button>
+    <h2 id="fillTitle"></h2>
+    <p class="lede">Заполните поля. Что можно было понять из описания, уже подставлено.</p>
+    <form class="sheet" id="fillForm" novalidate>
+      <div class="two" id="fillFields"></div>
+      <div class="field"><label for="deadline">Когда напомнить о договоре</label><input type="date" id="deadline" style="max-width:260px"><p class="hint">Например, дата окончания аренды или поставки. Можно не указывать.</p></div>
+      <p class="err" id="fillErr" role="alert" hidden></p>
+      <div class="row"><button class="btn" type="submit">Собрать договор</button><button class="btn alt" type="button" id="useReq">Подставить мои реквизиты</button></div>
+    </form>
+  </div>
+  <div id="stepDoc" hidden>
+    <div class="row noprint" style="justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2 style="margin:0">Договор готов</h2>
+      <div class="row"><button class="btn sm" id="docCheck">Проверить его</button><button class="btn alt sm" id="docSave">Скачать для Word</button><button class="btn alt sm" id="docPrint">Печать или PDF</button><button class="btn alt sm" id="docEdit">Изменить данные</button></div>
+    </div>
+    <div class="sheet doc" id="docText"></div>
+    <p class="hint noprint" style="margin-top:12px">Это типовая форма. Крупную или спорную сделку покажите юристу.</p>
+  </div>
+</div></section>
+
+<section id="cabinet"><div class="wrap">
+  <h2>Кабинет</h2>
+  <p class="lede">Данные хранятся в этом браузере. На другом устройстве их не будет.</p>
+  <div class="stats" id="stats"></div>
+  <div class="field" style="margin:20px 0 0"><label for="find">Поиск по документам и сторонам</label><input id="find" type="search" placeholder="Например: аренда"></div>
+  <div class="split">
+    <div class="sheet"><h3>Документы</h3><ul class="list" id="docs"></ul></div>
+    <div class="sheet"><h3>Ближайшие сроки</h3><ul class="list" id="dates"></ul></div>
+    <div class="sheet"><h3>Мои реквизиты</h3><p class="hint" style="margin:6px 0 14px">Подставляются в договор одной кнопкой.</p>
+      <div class="field"><label for="reqName">ФИО или название, ИНН</label><input id="reqName"></div>
+      <div class="field"><label for="reqCity">Город</label><input id="reqCity"></div>
+      <button class="btn sm" id="reqSave">Сохранить</button></div>
+    <div class="sheet"><h3>Пригласить коллегу</h3><p class="hint" style="margin:6px 0 14px">Коллеге скидка 20% на первый месяц, вам месяц тарифа «Для ИП». Начисление появится вместе с оплатой, сейчас это демонстрация.</p>
+      <div class="field"><label for="ref">Ваша ссылка</label><input id="ref" readonly></div><button class="btn sm" id="refCopy">Скопировать ссылку</button></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>Тарифы</h2>
+  <p class="lede">Проверка и создание считаются одинаково: один договор, один документ. Оплата в прототипе не подключена.</p>
+  <div style="overflow-x:auto"><table>
+    <tr><th>Тариф</th><th>Кому подходит</th><th>Цена</th></tr>
+    <tr><td><b>Пробный</b></td><td>До 3 документов в месяц, все проверки</td><td>0 ₽</td></tr>
+    <tr><td><b>Для ИП</b></td><td>До 5 документов в месяц, сроки и реквизиты</td><td>490 ₽ в месяц</td></tr>
+    <tr><td><b>Базовый</b></td><td>До 15 документов в месяц</td><td>1 490 ₽ в месяц</td></tr>
+    <tr><td><b>Для компании</b></td><td>Без ограничений, до 5 сотрудников</td><td>3 990 ₽ в месяц</td></tr>
+  </table></div>
+  <div class="sheet" style="margin-top:24px;max-width:640px">
+    <h3>Какой тариф нужен вам</h3>
+    <div class="field" style="margin-top:14px"><label for="cN">Договоров в месяц: <output id="cNo">5</output></label><input type="range" id="cN" min="1" max="40" value="5"></div>
+    <div class="field"><label for="cP">Сколько вы платите за проверку одного, ₽</label><input id="cP" inputmode="numeric" value="2500"></div>
+    <p id="cOut" class="serif" style="font-size:20px;line-height:1.45" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>Почему «Сноска»</h2>
+  <p class="lede">Самое важное в договоре часто спрятано под звездочкой. Мы делаем наоборот: ставим сноску там, где ее не поставили, и пишем ее понятными словами.</p>
+  <div class="split">
+    <div class="sheet"><h3>Что умеет прототип</h3><p style="margin-top:8px">Проверяет текст по 18 правилам, собирает 9 видов договоров, хранит документы и сроки, создает напоминание для календаря.</p></div>
+    <div class="sheet"><h3>Чего он не умеет</h3><p style="margin-top:8px">Он не читает сканы и не знает всех законов. Правила ловят типовые условия, поэтому отсутствие замечаний не означает, что договор безопасен. Сноска не заменяет юриста.</p></div>
+    <div class="sheet"><h3>Где находятся данные</h3><p style="margin-top:8px">Только в вашем браузере. Сервера у прототипа нет, поэтому текст договора никто не получает.</p><button class="btn alt sm" id="wipe" style="margin-top:14px">Удалить все мои данные</button></div>
+    <div class="sheet"><h3>Когда нужен юрист</h3><p style="margin-top:8px">Крупная сумма, недвижимость, спор или суд. После проверки можно скопировать готовый список вопросов и отправить его специалисту.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Сноска. Прочитайте до подписи</span><span>Учебный прототип. Не заменяет консультацию юриста</span></div></footer>
+<div id="toast" role="status" hidden></div>
+<script src="templates.js"></script><script src="rules.js"></script><script src="app.js"></script>
+</body>
+</html>
