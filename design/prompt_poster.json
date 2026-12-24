@@ -1,0 +1,27 @@
+{
+  "type": "print advertising poster",
+  "brand": "Сноска",
+  "idea": "the most expensive line of a contract is the smallest one",
+  "scene": "top-down macro photo of one white contract page filling the frame, blurred grey lines of unreadable text, one huge hand-drawn asterisk in thick red pencil in the centre, visible pencil grain, a short red pencil lying at the lower right edge",
+  "palette": {
+    "paper": "#FFFFFF",
+    "ink": "#0F2A4A",
+    "pencil": "#D9342B"
+  },
+  "typography": "bold classic Cyrillic serif like PT Serif, ink colour",
+  "text": {
+    "top_left_large": "Мелкий шрифт любит спешку",
+    "bottom_left_small": "Сноска. Прочитайте до подписи"
+  },
+  "light": "soft daylight from the left",
+  "composition": "lots of empty white space, calm, exact",
+  "avoid": [
+    "other text",
+    "logos",
+    "people",
+    "scales",
+    "gavel",
+    "robots",
+    "neon"
+  ]
+}
